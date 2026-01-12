@@ -1,16 +1,22 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Header } from './component/header/header';
+import { Home } from './component/home/home';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Header, Home],
   template: `
-    <h1>Hello, {{ title() }}</h1>
-
-    <router-outlet />
+    <app-header />
+    <app-home/>
   `,
-  styles: [],
+  styles: [
+    `p {
+    background-color: red;
+    }`
+  ],
 })
 export class App {
-  protected readonly title = signal('sample_app');
+  protected title = signal('sample_app');
+  
 }
