@@ -1,0 +1,15 @@
+<p>todo works!</p>
+<!-- <p *ngIf="!(todoItems().length)">todo is loading....</p> -->
+
+@if (!todoItems().length) {
+    <p>other form of todo loading</p>
+}
+
+<form action="">
+    <input type="text" name="searchTerm" [(ngModel)]="searchTerm" placeholder="Search Something...."  />
+</form>
+
+@for(todoItem of todoItems() | filterTodos : searchTerm(); track $index) {
+<!-- this searchTerm is argument after : in pipes this are arguments -->
+    <p appHighlightCompletedTodo [isCompleted]="todoItem.completed">{{ todoItem.title | uppercase }}</p>
+}

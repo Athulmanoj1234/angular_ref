@@ -1,14 +1,17 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Header } from './component/header/header';
 import { Home } from './component/home/home';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Home],
+  imports: [RouterOutlet, Header, RouterLink],
   template: `
     <app-header />
-    <app-home/>
+    <main>
+      <router-outlet />
+      // now the router outlet is inside the main so now we can work with routes
+    </main>
   `,
   styles: [
     `p {

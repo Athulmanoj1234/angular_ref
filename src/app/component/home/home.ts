@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
+import { Counter } from '../counter/counter';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [Counter],
   templateUrl: './home.html',
   styles: ``,
 })
