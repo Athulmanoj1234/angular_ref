@@ -22,8 +22,8 @@ export class Todo implements OnInit {
 
   ngOnInit(): void {
     this.todoService.getToDosFromApi()
-        .pipe(catchError((err: any) => { // pipe is also used to modify data before it reaches to subscribe
-          console.log("error in todo response", err); //in this we can alert the error messege/give a toast of error messege
+        .pipe(catchError((err: Error) => { // pipe is also used to modify data before it reaches to subscribe
+          console.log("error in todo response", err.message); //in this we can alert the error messege/give a toast of error messege
           throw err;
         }))
         .subscribe({

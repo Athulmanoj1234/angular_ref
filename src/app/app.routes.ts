@@ -9,5 +9,9 @@ export const routes: Routes = [
     {
         path: 'todos',
         loadComponent: () => { return import('./todo/todo').then(m => m.Todo) }
+    },
+    {
+        path: 'product/:id',
+        loadComponent: () => { return import('./component/product/product').then(m => m.Product) }
     }
 ];
